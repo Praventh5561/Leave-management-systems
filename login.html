@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Leave Management System</h1>
+
+    <!-- Leave Balance -->
+    <div class="balance">
+        <h2>Available Leaves</h2>
+        <p>Casual Leave: <span id="casual">10</span> days</p>
+        <p>Medical Leave: <span id="medical">8</span> days</p>
+    </div>
+
+    <!-- Leave Form -->
+    <form id="leaveForm">
+        <h2>Apply for Leave</h2>
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Leave Type</label>
+        <select id="type" required>
+            <option value="">Select</option>
+            <option value="casual">Casual Leave</option>
+            <option value="medical">Medical Leave</option>
+        </select>
+
+        <label>From Date</label>
+        <input type="date" id="fromDate" required>
+
+        <label>To Date</label>
+        <input type="date" id="toDate" required>
+
+        <label>Number of Days</label>
+        <input type="number" id="days" required>
+
+        <label>Reason</label>
+        <textarea id="reason"></textarea>
+
+        <button type="submit">Apply Leave</button>
+    </form>
+
+    <!-- Leave List -->
+    <div class="list">
+        <h2>Leave Records</h2>
+        <table id="leaveTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Days</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let casualBalance = 10;
+let medicalBalance = 8;
+
+document.getElementById("leaveForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let type = document.getElementById("type").value;
+    let from = document.getElementById("fromDate").value;
+    let to = document.getElementById("toDate").value;
+    let days = parseInt(document.getElementById("days").value);
+    let reason = document.getElementById("reason").value;
+
+    // Check balance
+    if (type === "casual" && days > casualBalance) {
+        alert("Not enough Casual Leave balance!");
+        return;
+    }
+    if (type === "medical" && days > medicalBalance) {
+        alert("Not enough Medical Leave balance!");
+        return;
+    }
+
+    // Reduce balance
+    if (type === "casual") {
+        casualBalance -= days;
+        document.getElementById("casual").innerText = casualBalance;
+    } else {
+        medicalBalance -= days;
+        document.getElementById("medical").innerText = medicalBalance;
+    }
+
+    // Add to table
+    let table = document.querySelector("#leaveTable tbody");
+    let row = table.insertRow();
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${type}</td>
+        <td>${days}</td>
+        <td>${from}</td>
+        <td>${to}</td>
+        <td>${reason}</td>
+    `;
+
+    // Reset form
+    document.getElementById("leaveForm").reset();
+});
+</script>
+
+</body>
+</html>
